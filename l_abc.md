@@ -2,7 +2,7 @@
 layout: signuno
 title: Alfabeto
 js:
-    - folio-0c
+    - folio-0d
     - signuno-0b
 css:
     - sign
@@ -33,6 +33,8 @@ Literumu: <input id="literumo" name="literumo" type="text" value="Zamenhof"/> [E
 {: .butonoj #literumu}
 <span id="literum_signoj"></span>
 
+![Saluton!](assets/bld/mano_sx.jpg){: #mano}
+
 <style>
     .signoj {
         display: flex;
@@ -49,6 +51,10 @@ Literumu: <input id="literumo" name="literumo" type="text" value="Zamenhof"/> [E
     }
     #literum_signoj span {
         padding: 0.2em
+    }
+    /* la span-elemento ricevu la museventon kaj fokuson, ne la ena SVG! */
+    svg {
+        pointer-events: none;
     }
 </style>
 
@@ -173,37 +179,54 @@ Literumu: <input id="literumo" name="literumo" type="text" value="Zamenhof"/> [E
         let sgn = [[],[],[],[]];
         if (ĝi("#abc_0").checked) {
             for (l of ltr.toLowerCase()) {
-                sgn[0].push(Gesto.sgn_elm[l]);
+                sgn[0].push({l:l,s:Gesto.sgn_elm[l]});
             }
         };
         if (ĝi("#abc_1").checked) {
             for (l of ltr.toUpperCase()) {
-                sgn[1].push(Gesto.sgn_elm[l]);
+                sgn[1].push({l:l,s:Gesto.sgn_elm[l]});
             }
         };
         if (ĝi("#abc_2").checked) {
             for (l of ltr.toLowerCase()) {
                 const ms = Gesto.sgn_lokabc[l];
-                sgn[2].push(Gesto.sgn_elm[ms]);
+                sgn[2].push({l:l,s:Gesto.sgn_elm[ms]});
             }
         };
         if (ĝi("#abc_3").checked) {
             for (l of ltr.toLowerCase()) {
                 const b = SuperaGesto.sgn_buŝ[l];
-                if (b) sgn[3].push(b);
+                if (b) sgn[3].push({l:l,s:b});
             }
         };
 
         const sel = ĝi("#literum_signoj");
         sel.textContent="";
 
-        for (_sgn of sgn) {
-            const signoj = _sgn.map((s) => kreu("span",{"data-sgn":s}));
+        sgn.forEach((_sgn,inx) => {
+            const tabinx = inx==0?0:-1; // nur la minusklojn ni permesas navigi
+                                        // ĉar nur por ili ni havas manbildojn ĝis nun
+            const signoj = _sgn.map((s) => {
+                const span = kreu("span",{"data-lit":s.l,"data-sgn":s.s,tabindex:tabinx});
+                if (inx == 0) {
+                    span.addEventListener("mousedown",(e) => e.target.focus({ focusVisible: true }) );
+                    span.addEventListener("focus",(e) => {
+                        const lit = e.currentTarget.dataset.lit;
+                        const manbld = ĝi("#mano");
+                        if (lit && manbld) {
+                            litx = Gesto.eo_lit_x(lit);
+                            manbld.src = `assets/bld/mano_${litx}.jpg`;
+                        }
+                    });
+                };
+                return span;
+            });
             const div = kreu("div");
             div.append(...signoj);
             div.childNodes.forEach((e) => sign_render(e));
             sel.append(div);
-        }
+            if (inx == 0) div.firstChild.focus({ focusVisible: true});
+        });
     }
 
 </script>

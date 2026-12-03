@@ -320,6 +320,24 @@ class Gesto {
         
     }    
 
+    static eo_lit_x(lit) {
+        const supersgn = {
+            "ĉ": "cx",
+            "ĝ": "gx",
+            "ĥ": "hx",
+            "ĵ": "jx",
+            "ŝ": "sx",
+            "ŭ": "ux",
+            "Ĉ": "Cx",
+            "Ĝ": "Gx",
+            "Ĥ": "Hx",
+            "Ĵ": "Jx",
+            "Ŝ": "Sx",
+            "Ŭ": "Ux"
+        };
+        return supersgn[lit] || lit;
+    }
+
     // aeraj manlokoj, alternative oni povus kontroli ĉu enestas tuŝsigno,
     // sed ĉu ni konsekvence aplikis ĝin?
     static sgn_aeraj = "@10@12@13@14@15@16@18@19@20@22@24@25@26@28@32@35@38@40@43@44@46@47@48@51@52@53@57@58@59@60@62@63"
