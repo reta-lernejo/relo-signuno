@@ -129,7 +129,7 @@ signune(()=>{
 
 class Gesto {
 
-    static re_sgn = /^([a-zA-Z])(@\d\d)([*\\/\$~+-=#_^]{0,2})$/;
+    static re_sgn = /^([a-zA-Z])(@\d\d)([*\\/\$~+\-=#_^]{0,2})$/;
 
     /**
      * La elementoj de signuno: manalfabeto (a-z,A-Z), movsignoj, manlokoj (@00..@63)

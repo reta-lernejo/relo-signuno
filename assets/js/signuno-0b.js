@@ -129,7 +129,7 @@ signune(()=>{
 
 class Gesto {
 
-    static re_sgn = /^([a-zA-Z])(@\d\d)([*\\/\$~+-=#_^]{0,2})$/;
+    static re_sgn = /^([a-zA-Z])(@\d\d)([*\\/\$~+\-=#_^]{0,2})$/;
 
     /**
      * La elementoj de signuno: manalfabeto (a-z,A-Z), movsignoj, manlokoj (@00..@63)
@@ -795,7 +795,7 @@ class Gesto {
 
 // vd. Signuno.pdf (2016), paĝo 5
 class SuperaGesto { 
-    static re_sgn = /^([a-zA-Z]+)@63[:!]([a-z]*)([*\\/\$~+-=#_^]{0,2})$/;
+    static re_sgn = /^([a-zA-Z]+)@63[:!]([a-z]*)([*\\/\$~+\-=#_^]{0,2})$/;
 
 
     // reduktitaj lipmovoj, vd. Signuno 2016, p. 5, 25
