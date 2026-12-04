@@ -5,3 +5,7 @@ sudo gem install minima jekyll-feed
 rm Gemfile.lock
 bundle install --local
 
+# update some gem, e.g.
+bundle config set --local path vendor/bundle
+bundle update webrick
+
