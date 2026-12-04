@@ -56,6 +56,10 @@ Literumu: <input id="literumo" name="literumo" type="text" value="Zamenhof"/> [E
     svg {
         pointer-events: none;
     }
+    #mano {
+        width: 60%;
+        margin-left: 15%;
+    }
 </style>
 
 <div id="tbl_abc"></div>

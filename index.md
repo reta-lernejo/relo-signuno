@@ -7,9 +7,16 @@ css:
     - sign
 ---
 
+<style>
+    #mano {
+        width: 60%;
+        margin-left: 15%;
+    }
+</style>
+
 La gestoj de Signuno estas [sintezitaj](sintezo) el 64 [mansignoj](l_abc) (2 alfabetoj de 32 literoj) ĉe 64 [manlokoj](lokoj) (pozicioj) kaj aldonaj tuŝoj aŭ movoj por gramatikaj indikoj. 
 
-![Saluton!](assets/bld/mano_sx.jpg)
+![Saluton!](assets/bld/mano_sx.jpg){: #mano}
 
 <!--
 
