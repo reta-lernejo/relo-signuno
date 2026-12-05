@@ -233,13 +233,14 @@ Literumu: <input id="literumo" name="literumo" type="text" value="Zamenhof"/> [E
 
         const sel = ĝi("#literum_signoj");
         sel.textContent="";
+        let fokusita = false;
 
         sgn.forEach((_sgn,inx) => {
-            const tabinx = inx==0?0:-1; // nur la minusklojn ni permesas navigi
+            const tabinx = inx<=1? 0:-1; // nur la minusklojn ni permesas navigi
                                         // ĉar nur por ili ni havas manbildojn ĝis nun
             const signoj = _sgn.map((s) => {
                 const span = kreu("span",{"data-sgn":s,tabindex:tabinx});
-                if (inx == 0) {
+                if (inx <= 1) {
                     span.addEventListener("mousedown",(e) => e.target.focus({ focusVisible: true }) );
                     span.addEventListener("focus",(e) => {
                         const fsw = e.currentTarget.dataset.sgn;
@@ -255,7 +256,10 @@ Literumu: <input id="literumo" name="literumo" type="text" value="Zamenhof"/> [E
             div.append(...signoj);
             div.childNodes.forEach((e) => sign_render(e));
             sel.append(div);
-            if (inx == 0) div.firstChild.focus({ focusVisible: true});
+            if (!fokusita && inx <= 1 && div.children.length) {
+                div.firstChild.focus({ focusVisible: true});
+                fokusita = true;
+            }
         });
     }
 
