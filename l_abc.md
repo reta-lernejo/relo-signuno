@@ -33,7 +33,7 @@ Literumu: <input id="literumo" name="literumo" type="text" value="Zamenhof"/> [E
 {: .butonoj #literumu}
 <span id="literum_signoj"></span>
 
-![Saluton!](assets/bld/mano_sx.jpg){: #mano}
+![Saluton!](assets/bld/S14c20.jpg){: #mano}
 
 <style>
     .signoj {
@@ -59,6 +59,13 @@ Literumu: <input id="literumo" name="literumo" type="text" value="Zamenhof"/> [E
     #mano {
         width: 60%;
         margin-left: 15%;
+
+        /* montru simplan grizan fonon, se mankas signobildo */
+        display: block;
+        aspect-ratio: 1 / 1; 
+        background-color: gray; 
+        color: transparent; /* ne montru eraron */
+        overflow: hidden;
     }
 </style>
 
@@ -113,6 +120,7 @@ Literumu: <input id="literumo" name="literumo" type="text" value="Zamenhof"/> [E
         let trl = kreu("tr");
         let trs = kreu("tr");
 
+        // ĉiuj literoj de esperanta aboco
         for (const l of literoj) {
             // ni metas po 5 literojn en unu vicon
             if(trl.childElementCount>=5) {
@@ -148,12 +156,31 @@ Literumu: <input id="literumo" name="literumo" type="text" value="Zamenhof"/> [E
                 return;
             }
 
+            // kreu tabelĉelon por la liternomo
             const lnom = kreu("td",{},nom);
             trl.append(lnom);
+
             // signoj (FSW)
             //const signoj = sgn.map((s) => kreu("span",{"class":"signo","data-fsw":s}));
-            const signoj = sgn.map((s) => kreu("div",{"class":"signo","data-fsw":s}));
+            const signoj = sgn.map((s,i) => {
+                const tabinx = i==0?0:-1; // nur la minusklojn ni permesas navigi
+                                        // ĉar nur por ili ni havas manbildojn ĝis nun
+                const div = kreu("div",{"class":"signo","data-fsw":s, tabindex:tabinx});
+                if (i == 0) {
+                    div.addEventListener("mousedown",(e) => e.target.focus({ focusVisible: true }) );
+                    div.addEventListener("focus",(e) => {
+                        const fsw = e.currentTarget.dataset.fsw;
+                        const manbld = ĝi("#mano");
+                        if (fsw && manbld) {
+                            manbld.src = `assets/bld/${fsw}.jpg`;
+                        }
+                    });
+                };
+                return div;
+            });
             const div = kreu("div",{"class":"signoj"});
+
+            //kreu tabelĉelon por la litersignoj
             const td = kreu("td");
             div.append(...signoj);
             td.append(div);
@@ -183,24 +210,24 @@ Literumu: <input id="literumo" name="literumo" type="text" value="Zamenhof"/> [E
         let sgn = [[],[],[],[]];
         if (ĝi("#abc_0").checked) {
             for (l of ltr.toLowerCase()) {
-                sgn[0].push({l:l,s:Gesto.sgn_elm[l]});
+                sgn[0].push(Gesto.sgn_elm[l]);
             }
         };
         if (ĝi("#abc_1").checked) {
             for (l of ltr.toUpperCase()) {
-                sgn[1].push({l:l,s:Gesto.sgn_elm[l]});
+                sgn[1].push(Gesto.sgn_elm[l]);
             }
         };
         if (ĝi("#abc_2").checked) {
             for (l of ltr.toLowerCase()) {
                 const ms = Gesto.sgn_lokabc[l];
-                sgn[2].push({l:l,s:Gesto.sgn_elm[ms]});
+                sgn[2].push(Gesto.sgn_elm[ms]);
             }
         };
         if (ĝi("#abc_3").checked) {
             for (l of ltr.toLowerCase()) {
                 const b = SuperaGesto.sgn_buŝ[l];
-                if (b) sgn[3].push({l:l,s:b});
+                if (b) sgn[3].push(b);
             }
         };
 
@@ -211,15 +238,14 @@ Literumu: <input id="literumo" name="literumo" type="text" value="Zamenhof"/> [E
             const tabinx = inx==0?0:-1; // nur la minusklojn ni permesas navigi
                                         // ĉar nur por ili ni havas manbildojn ĝis nun
             const signoj = _sgn.map((s) => {
-                const span = kreu("span",{"data-lit":s.l,"data-sgn":s.s,tabindex:tabinx});
+                const span = kreu("span",{"data-sgn":s,tabindex:tabinx});
                 if (inx == 0) {
                     span.addEventListener("mousedown",(e) => e.target.focus({ focusVisible: true }) );
                     span.addEventListener("focus",(e) => {
-                        const lit = e.currentTarget.dataset.lit;
+                        const fsw = e.currentTarget.dataset.sgn;
                         const manbld = ĝi("#mano");
-                        if (lit && manbld) {
-                            litx = Gesto.eo_lit_x(lit);
-                            manbld.src = `assets/bld/mano_${litx}.jpg`;
+                        if (fsw && manbld) {
+                            manbld.src = `assets/bld/${fsw}.jpg`;
                         }
                     });
                 };

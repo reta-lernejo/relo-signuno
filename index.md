@@ -11,12 +11,19 @@ css:
     #mano {
         width: 60%;
         margin-left: 15%;
+
+        /* montru simplan grizan fonon, se mankas signobildo */
+        display: block;
+        aspect-ratio: 1 / 1; 
+        background-color: gray; 
+        color: transparent; /* ne montru eraron */
+        overflow: hidden;
     }
 </style>
 
 La gestoj de Signuno estas [sintezitaj](sintezo) el 64 [mansignoj](l_abc) (2 alfabetoj de 32 literoj) ĉe 64 [manlokoj](lokoj) (pozicioj) kaj aldonaj tuŝoj aŭ movoj por gramatikaj indikoj. 
 
-![Saluton!](assets/bld/mano_sx.jpg){: #mano}
+![Saluton!](assets/bld/S14c20.jpg){: #mano}
 
 <!--
 
