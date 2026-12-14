@@ -837,6 +837,7 @@ class SuperaGesto {
         "n": "S35d00",
         "o": "S34400",
         "p": "S35000", // sama kiel "b"
+        "q": "S35d04", // sama kiel "k", "g", "r"
         "r": "S35c00", // sama kiel "l" (langa ro), -- ĉe aliaj lingvoj pli similas al "g", "k"
         "s": "S36100", // sama kiel "c", "z"
         "ŝ": "S34500", // sama kiel "ĵ"
