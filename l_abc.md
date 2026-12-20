@@ -50,7 +50,9 @@ Literumu: <input id="literumo" name="literumo" type="text" value="Zamenhof"/> [E
         vertical-align: middle;
     }
     #literum_signoj span {
-        padding: 0.2em
+        padding: 0.2em;
+        display: inline-block;
+        height: fit-content;
     }
     /* la span-elemento ricevu la museventon kaj fokuson, ne la ena SVG! */
     svg {
@@ -163,19 +165,21 @@ Literumu: <input id="literumo" name="literumo" type="text" value="Zamenhof"/> [E
             // signoj (FSW)
             //const signoj = sgn.map((s) => kreu("span",{"class":"signo","data-fsw":s}));
             const signoj = sgn.map((s,i) => {
-                const tabinx = i==0?0:-1; // nur la minusklojn ni permesas navigi
-                                        // ĉar nur por ili ni havas manbildojn ĝis nun
-                const div = kreu("div",{"class":"signo","data-fsw":s, tabindex:tabinx});
-                if (i == 0) {
-                    div.addEventListener("mousedown",(e) => e.target.focus({ focusVisible: true }) );
-                    div.addEventListener("focus",(e) => {
-                        const fsw = e.currentTarget.dataset.fsw;
-                        const manbld = ĝi("#mano");
-                        if (fsw && manbld) {
-                            manbld.src = `assets/bld/${fsw}.jpg`;
-                        }
-                    });
-                };
+                // tabindex:0 = ni permesas navigi fokuson per klavaro
+                const div = kreu("div",{"class":"signo","data-fsw":s, tabindex:0});
+                //if (i == 0) {
+                div.addEventListener("mousedown",(e) => e.target.focus({ focusVisible: true }) );
+                div.addEventListener("focus",(e) => {
+                    const fsw = e.currentTarget.dataset.fsw;
+                    const lok = Gesto.fsw2lok(fsw);
+                    const manbld = ĝi("#mano");
+                    if (lok && manbld) {
+                        manbld.src = `assets/bld/lok_${lok.substr(1)}.jpg`;
+                    } else if (fsw && manbld) {
+                        manbld.src = `assets/bld/${fsw}.jpg`;
+                    }
+                });
+                //};
                 return div;
             });
             const div = kreu("div",{"class":"signoj"});
@@ -236,27 +240,30 @@ Literumu: <input id="literumo" name="literumo" type="text" value="Zamenhof"/> [E
         let fokusita = false;
 
         sgn.forEach((_sgn,inx) => {
-            const tabinx = inx<=1? 0:-1; // nur la minusklojn ni permesas navigi
-                                        // ĉar nur por ili ni havas manbildojn ĝis nun
+            // tabindex:0: ni permesas fokusi/navigi fokuson per klavaro
             const signoj = _sgn.map((s) => {
-                const span = kreu("span",{"data-sgn":s,tabindex:tabinx});
-                if (inx <= 1) {
-                    span.addEventListener("mousedown",(e) => e.target.focus({ focusVisible: true }) );
-                    span.addEventListener("focus",(e) => {
-                        const fsw = e.currentTarget.dataset.sgn;
-                        const manbld = ĝi("#mano");
-                        if (fsw && manbld) {
-                            manbld.src = `assets/bld/${fsw}.jpg`;
-                        }
-                    });
-                };
+                const span = kreu("span",{"data-sgn":s,tabindex:0});
+                //if (inx <= 1) {
+                span.addEventListener("mousedown",(e) => e.target.focus({ focusVisible: true }) );
+                span.addEventListener("focus",(e) => {
+                    const fsw = e.currentTarget.dataset.sgn;
+                    const lok = Gesto.fsw2lok(fsw);
+                    const manbld = ĝi("#mano");
+                    if (lok && manbld) {
+                        manbld.src = `assets/bld/lok_${lok.substr(1)}.jpg`;
+                    } else if (fsw && manbld) {
+                        manbld.src = `assets/bld/${fsw}.jpg`;
+                    }
+                });
+                //};
                 return span;
             });
             const div = kreu("div");
             div.append(...signoj);
             div.childNodes.forEach((e) => sign_render(e));
             sel.append(div);
-            if (!fokusita && inx <= 1 && div.children.length) {
+            if (!fokusita // && inx <= 1 
+                && div.children.length) {
                 div.firstChild.focus({ focusVisible: true});
                 fokusita = true;
             }

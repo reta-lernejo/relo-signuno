@@ -379,6 +379,15 @@ class Gesto {
         "z": "@30"
     }
 
+    /**
+     * Redonas manlokon serĉante per ĝia FSW
+     */
+    static fsw2lok(fsw) {
+        const lokoj = Object.entries(Gesto.sgn_elm)
+          .filter(([key, val]) => key[0] == '@' && val === fsw)
+          .map(([key]) => key);
+        if (lokoj) return lokoj[0]
+    }
 
     /**
      * Redonas SVG-bildon por donita simbolo aŭ signo en formo FSW

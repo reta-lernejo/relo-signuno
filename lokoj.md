@@ -2,6 +2,7 @@
 layout: signuno
 title: Manlokoj
 js:
+    - folio-0d
     - signuno-0b
 css:
     - sign
@@ -31,7 +32,24 @@ Por prezentado de gestoj ni uzas la grafikan lingvon [Sutton Sign Writing](https
   .klr {
     font-size: small;
   }
+  /* la span-elemento ricevu la museventon kaj fokuson, ne la ena SVG! */
+  svg {
+      pointer-events: none;
+  }
+  #mano {
+      width: 60%;
+      margin-left: 15%;
+
+      /* montru simplan grizan fonon, se mankas signobildo */
+      display: block;
+      aspect-ratio: 1 / 1; 
+      background-color: gray; 
+      color: transparent; /* ne montru eraron */
+      overflow: hidden;
+  }
 </style>
+
+![Saluton!](assets/bld/lok_10.jpg){: #mano}
 
 <div id="manlokoj">
 
@@ -155,7 +173,19 @@ Por prezentado de gestoj ni uzas la grafikan lingvon [Sutton Sign Writing](https
               const sgn = Gesto.sgn_elm[text];
               if (sgn) {
                 td.setAttribute("data-sgn",sgn);
+                td.setAttribute("tabindex","0"); // permesu fokuson
               }
+
+              // je fokuso montru la geston per la figurbildo
+              td.addEventListener("mousedown",(e) => e.target.focus({ focusVisible: true }) );
+              td.addEventListener("focus",(e) => {
+                  const fsw = e.currentTarget.dataset.sgn;
+                  const lok = Gesto.fsw2lok(fsw);
+                  const manbld = ĝi("#mano");
+                  if (lok && manbld) {
+                      manbld.src = `assets/bld/lok_${lok.substr(1)}.jpg`;
+                  };
+              });
            }
            tr.insertAdjacentElement("afterend",_tr)
         });
