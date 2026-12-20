@@ -33,7 +33,11 @@ Literumu: <input id="literumo" name="literumo" type="text" value="Zamenhof"/> [E
 {: .butonoj #literumu}
 <span id="literum_signoj"></span>
 
-![Saluton!](assets/bld/S14c20.jpg){: #mano}
+
+<aside class="preview-pane" aria-live="polite">
+  <img alt="Saluton!" src="assets/bld/S14c20.jpg" id="mano" class="preview-img">
+  <!-- [Saluton!](assets/bld/S14c20.jpg){: #mano} -->
+</aside>
 
 <style>
     .signoj {
@@ -59,15 +63,34 @@ Literumu: <input id="literumo" name="literumo" type="text" value="Zamenhof"/> [E
         pointer-events: none;
     }
     #mano {
+        /*
         width: 60%;
         margin-left: 15%;
+        */
 
         /* montru simplan grizan fonon, se mankas signobildo */
         display: block;
         aspect-ratio: 1 / 1; 
-        background-color: gray; 
+        background-color: rgba(200,200,200,0.7); 
         color: transparent; /* ne montru eraron */
         overflow: hidden;
+    }
+    .preview-pane {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        /*padding: 1em;
+        background: #fff;*/
+        width: 60%;
+        margin-left: 15%;
+    }
+    .preview-pane img {
+        display: block;
+        /*width: 100%;
+        height: auto;*/
+        background: none;
+        padding: .5em;
+        border: 2px solid cornflowerblue;
     }
 </style>
 
